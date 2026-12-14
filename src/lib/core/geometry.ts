@@ -119,3 +119,28 @@ export function cutFrom(seed: string) {
   const r = random(`${seed}:cut`);
   return { x: `${Math.round(r() * 900)}px`, y: `${Math.round(r() * 900)}px`, turn: r() };
 }
+
+/**
+ * A worn pebble or cabochon: an ellipse whose radius swells and dips smoothly, with a facet or two
+ * knocked flat. Percent coordinates, so it follows the element's own proportions.
+ */
+export function pebble(seed: string, rough = 1): string {
+  const r = random(`${seed}:pebble`);
+  const n = 30;
+  const waves = [r() * 6.28, r() * 6.28, r() * 6.28];
+  const flats = [Math.floor(r() * n), Math.floor(r() * n)];
+  const points: Point[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    let k =
+      1 -
+      rough *
+        (0.035 * Math.sin(2 * a + waves[0]) +
+          0.025 * Math.sin(3 * a + waves[1]) +
+          0.015 * Math.sin(5 * a + waves[2]) +
+          0.02);
+    if (flats.some((f) => Math.abs(f - i) <= 1)) k -= 0.025 * rough;
+    points.push([50 + Math.cos(a) * 50 * k, 50 + Math.sin(a) * 50 * k]);
+  }
+  return `polygon(${points.map(pct).join(', ')})`;
+}

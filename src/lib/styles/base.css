@@ -1,0 +1,77 @@
+@font-face {
+  font-family: "EB Garamond";
+  src: url("/fonts/eb-garamond-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("/fonts/eb-garamond-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/inter-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/inter-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* How strongly light rises from a piece's fractures, 0–1; animatable. */
+@property --glow {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* The workbench surface itself. */
+.ma-root {
+  color: var(--ma-text);
+  font: 400 1rem/1.55 var(--ma-sans);
+  background: var(--ma-ground-light), var(--ma-ground) 0 0 / var(--ma-ground-size);
+}
+
+/* ---------- Lettering ---------- */
+
+/* A carved heading: cut into marble, burned with embers into oak. */
+.ma-inscription {
+  margin: 0;
+  color: var(--ma-ink-strong);
+  font: 400 clamp(2.2rem, 4.6vw, 4rem) / 1.02 var(--ma-serif);
+  letter-spacing: 0.01em;
+  filter: var(--ma-title);
+}
+[data-material="oak"] .ma-inscription {
+  color: #2a1206;
+}
+/* Small capitals cut into the surface: labels, kickers, captions. */
+.ma-carved {
+  color: var(--ma-ink);
+  font: 700 0.74rem/1.2 var(--ma-serif);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  filter: var(--ma-carve);
+}
+/* Running text, lightly cut. */
+.ma-text {
+  margin: 0;
+  color: var(--ma-text);
+  font: 400 1.12rem/1.55 var(--ma-serif);
+  filter: var(--ma-carve);
+}
+
+.ma-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

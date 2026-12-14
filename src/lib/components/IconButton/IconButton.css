@@ -1,0 +1,66 @@
+.ma-icon-button {
+  --glow: 0;
+  --_s: 2.9rem;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  width: var(--_s);
+  height: var(--_s);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ma-ink-strong);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    --glow 0.4s var(--ma-ease),
+    transform 0.12s ease;
+}
+.ma-icon-button--sm {
+  --_s: 2.2rem;
+}
+.ma-icon-button--lg {
+  --_s: 3.8rem;
+}
+
+.ma-icon-button__sign {
+  display: inline-flex;
+  /* The carving fills with light from inside the stone. */
+  filter: var(--ma-carve) drop-shadow(0 0 calc(var(--glow) * 5px) var(--ma-energy));
+}
+.ma-icon-button__sign svg {
+  width: calc(var(--_s) * 0.44);
+  height: calc(var(--_s) * 0.44);
+  color: color-mix(in oklch, var(--ma-ink-strong), var(--ma-fire) calc(var(--glow) * 100%));
+}
+
+@media (hover: hover) {
+  .ma-icon-button:hover:not(:disabled) {
+    --glow: 0.75;
+  }
+}
+.ma-icon-button--lit {
+  --glow: 0.9;
+}
+.ma-icon-button:focus-visible {
+  --glow: 0.7;
+  outline: 1.5px solid var(--ma-focus);
+  outline-offset: 5px;
+}
+.ma-icon-button:active:not(:disabled) {
+  --glow: 1;
+  transform: translateY(1px);
+}
+.ma-icon-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-icon-button {
+    transition: none;
+  }
+}

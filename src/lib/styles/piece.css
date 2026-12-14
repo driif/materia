@@ -1,0 +1,113 @@
+/* ---------- Piece: the cut body of every element ---------- */
+
+.ma-piece {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.ma-piece__body {
+  position: absolute;
+  inset: 0;
+  filter: var(--ma-bevel-md) var(--ma-cast-md);
+  transition: filter 0.12s ease;
+}
+.ma-piece--sm .ma-piece__body {
+  filter: var(--ma-bevel-sm) var(--ma-cast-sm);
+}
+.ma-piece--lg .ma-piece__body {
+  filter: var(--ma-bevel-lg) var(--ma-cast-lg);
+}
+.ma-piece--sunken .ma-piece__body {
+  filter: var(--ma-sunken);
+}
+
+/* The side wall, in shade below the face: the piece has thickness. */
+.ma-piece__side {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--cut);
+  translate: 0 var(--_thick, 4px);
+  background:
+    linear-gradient(rgb(0 0 0 / var(--ma-side-shade)), rgb(0 0 0 / var(--ma-side-shade))),
+    var(--ma-stone) var(--tx, 0) var(--ty, 0) / var(--ma-stone-size);
+}
+.ma-piece--sm .ma-piece__side {
+  --_thick: 2.5px;
+}
+.ma-piece--lg .ma-piece__side {
+  --_thick: 9px;
+}
+
+.ma-piece__face {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--cut);
+  background:
+    var(--ma-face-light),
+    var(--ma-stone-tone),
+    var(--ma-stone) var(--tx, 0) var(--ty, 0) / var(--ma-stone-size);
+}
+.ma-piece--sunken .ma-piece__face {
+  background:
+    var(--ma-groove-tone),
+    var(--ma-stone) var(--tx, 0) var(--ty, 0) / var(--ma-stone-size);
+  box-shadow: var(--ma-groove-shadow);
+}
+
+/* Pressed into the surface: shorter shadow. */
+.ma-piece--pressed .ma-piece__body,
+:active > .ma-piece:not(.ma-piece--sunken) .ma-piece__body {
+  filter: var(--ma-bevel-md) var(--ma-cast-low);
+}
+
+/* ---------- Fractures and the light inside them ---------- */
+
+.ma-fractures {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  clip-path: var(--cut);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ma-fractures path {
+  vector-effect: non-scaling-stroke;
+}
+/* A crack is a dark split; as --glow rises, light comes up from inside it: a hairline core, a
+   tight coloured glow, and colour soaking into the material around it. */
+.ma-fractures__split {
+  stroke: var(--ma-split);
+  stroke-width: 1.6;
+}
+[data-material="oak"] .ma-fractures__split {
+  filter: drop-shadow(0 0 1.5px rgb(20 6 0 / 0.9));
+}
+.ma-fractures__spill {
+  stroke: var(--_energy, var(--ma-energy));
+  stroke-width: 12;
+  opacity: calc(var(--glow) * var(--ma-spill));
+  mix-blend-mode: var(--ma-spill-blend);
+}
+.ma-fractures__light {
+  stroke: var(--_energy, var(--ma-energy));
+  stroke-width: 2.6;
+  opacity: var(--glow);
+}
+[data-material="oak"] .ma-fractures__light {
+  stroke-width: 3.4;
+}
+.ma-fractures__core {
+  stroke: var(--_core, var(--ma-core));
+  stroke-width: 0.9;
+  opacity: min(1, calc(var(--glow) * 1.6));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-piece__body {
+    transition: none;
+  }
+}

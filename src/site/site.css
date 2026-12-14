@@ -1,0 +1,127 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+}
+body {
+  min-height: 100vh;
+}
+html[data-material="oak"] body {
+  background: #1d120c;
+}
+
+.site {
+  min-height: 100vh;
+  background-attachment: fixed, scroll;
+}
+
+.site__bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 2rem;
+  backdrop-filter: blur(2px);
+}
+.site__mark {
+  font-size: 1rem;
+  letter-spacing: 0.5em;
+  text-decoration: none;
+}
+
+.site__layout {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 3rem;
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: 1rem 2rem 6rem;
+}
+.site__nav {
+  position: sticky;
+  top: 5rem;
+  align-self: start;
+  display: grid;
+  gap: 1.4rem;
+  max-height: calc(100vh - 6rem);
+  overflow: auto;
+  padding: 0.5rem 0;
+}
+.site__nav-group {
+  display: grid;
+  gap: 0.3rem;
+}
+.site__nav-title {
+  margin: 0 0 0.3rem;
+  font-size: 0.66rem;
+}
+.site__nav-link {
+  color: var(--ma-text);
+  font: 400 1.02rem/1.3 var(--ma-serif);
+  text-decoration: none;
+  filter: var(--ma-carve);
+}
+.site__nav-link:hover {
+  color: var(--ma-energy-deep);
+}
+[data-material="oak"] .site__nav-link:hover {
+  color: var(--ma-fire);
+}
+
+.site__main {
+  display: grid;
+  gap: 3.2rem;
+}
+.site__intro {
+  display: grid;
+  gap: 1rem;
+  padding: 2rem 0 1rem;
+}
+.site__lede {
+  max-width: 36rem;
+}
+.site__section {
+  scroll-margin-top: 5rem;
+}
+.site__group {
+  margin: 0 0 0.6rem;
+}
+.site__title {
+  margin: 0;
+  color: var(--ma-ink-strong);
+  font: 400 2.2rem/1.1 var(--ma-serif);
+  filter: var(--ma-carve);
+}
+.site__blurb {
+  max-width: 40rem;
+  margin-top: 0.6rem;
+}
+.site__demo {
+  margin-top: 2.2rem;
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.4rem;
+}
+.demo-stack {
+  display: grid;
+  gap: 1.8rem;
+}
+
+@media (max-width: 900px) {
+  .site__layout {
+    grid-template-columns: 1fr;
+  }
+  .site__nav {
+    position: static;
+    grid-auto-flow: column;
+    overflow-x: auto;
+  }
+}

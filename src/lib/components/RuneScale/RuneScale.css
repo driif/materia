@@ -1,0 +1,58 @@
+.ma-rune-scale {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.42rem;
+  width: max-content;
+  max-width: 100%;
+  padding: 0.6rem 0.2rem;
+  outline: none;
+  touch-action: none;
+  cursor: pointer;
+}
+.ma-rune-scale:focus-visible {
+  outline: 1.5px solid var(--ma-focus);
+  outline-offset: 6px;
+}
+.ma-rune-scale__stone {
+  --glow: 0;
+  position: relative;
+  isolation: isolate;
+  flex: 0 1 2.3rem;
+  min-width: 1.2rem;
+  height: calc(3.7rem * var(--_rise));
+  transition: --glow 0.4s var(--ma-ease);
+}
+.ma-rune-scale__stone[data-lit] {
+  --glow: 0.62;
+}
+.ma-rune-scale__stone[data-crest] {
+  --glow: 0.95;
+}
+.ma-rune-scale__glyph {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  width: 46%;
+  translate: -50% 0;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ma-rune-scale__groove {
+  stroke: var(--ma-ink-strong);
+  stroke-width: 1.3;
+  filter: var(--ma-carve);
+}
+.ma-rune-scale__fire {
+  stroke: var(--ma-fire);
+  stroke-width: 0.9;
+  opacity: var(--glow);
+  filter: drop-shadow(0 0 1.5px var(--ma-energy)) drop-shadow(0 0 4px var(--ma-energy));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-rune-scale__stone {
+    transition: none;
+  }
+}

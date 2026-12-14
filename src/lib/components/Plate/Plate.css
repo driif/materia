@@ -1,0 +1,27 @@
+.ma-plate {
+  position: relative;
+  isolation: isolate;
+  padding: 2.8rem 3rem 3rem;
+}
+.ma-plate--compact {
+  padding: 1.6rem 1.8rem 1.8rem;
+}
+.ma-plate__rule {
+  position: absolute;
+  inset: 15px;
+  z-index: -1;
+  border: 1px solid rgb(20 50 50 / 0.22);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.75),
+    inset 0 1px 0 rgb(255 255 255 / 0.6);
+  pointer-events: none;
+}
+.ma-plate--compact .ma-plate__rule {
+  inset: 10px;
+}
+[data-material="oak"] .ma-plate__rule {
+  border-color: rgb(0 0 0 / 0.55);
+  box-shadow:
+    0 1px 0 rgb(255 190 130 / 0.1),
+    inset 0 1px 0 rgb(255 190 130 / 0.08);
+}

@@ -1,0 +1,118 @@
+.ma-button {
+  --glow: var(--_rest, 0);
+  --_h: 3.2rem;
+  --_px: 2.2rem;
+  --_fs: 0.96rem;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: var(--_h);
+  padding: 0.1em var(--_px) 0;
+  border: 0;
+  background: none;
+  color: var(--ma-ink);
+  font: 700 var(--_fs) / 1 var(--ma-serif);
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    --glow 0.45s var(--ma-ease),
+    transform 0.12s ease;
+}
+.ma-button--sm {
+  --_h: 2.4rem;
+  --_px: 1.4rem;
+  --_fs: 0.78rem;
+}
+.ma-button--lg {
+  --_h: 4rem;
+  --_px: 2.9rem;
+  --_fs: 1.12rem;
+}
+
+/* Light thrown onto the surface around the stone. */
+.ma-button::before {
+  content: "";
+  position: absolute;
+  inset: -45% -12%;
+  z-index: -2;
+  background: radial-gradient(closest-side, var(--_energy, var(--ma-energy)), transparent);
+  opacity: calc(var(--glow) * 0.28);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.ma-button__label,
+.ma-button__icon {
+  filter: var(--ma-carve);
+}
+.ma-button__icon {
+  display: inline-flex;
+}
+.ma-button__icon svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.ma-button--awake {
+  --_rest: 0.42;
+  animation: ma-breathe 6.5s ease-in-out infinite;
+}
+.ma-button--rare {
+  --_rest: 0.2;
+  --_energy: var(--ma-rare);
+  --_core: var(--ma-rare-core);
+}
+.ma-button--danger {
+  --_rest: 0.12;
+  --_energy: var(--ma-danger);
+  --_core: var(--ma-danger-core);
+}
+
+@media (hover: hover) {
+  .ma-button:hover:not(:disabled) {
+    --glow: max(var(--_rest, 0), 0.78);
+    animation: none;
+  }
+}
+.ma-button:focus-visible {
+  --glow: max(var(--_rest, 0), 0.7);
+  outline: 1.5px solid var(--ma-focus);
+  outline-offset: 6px;
+  animation: none;
+}
+.ma-button:active:not(:disabled) {
+  --glow: 1;
+  transform: translateY(1.5px);
+  animation: none;
+}
+.ma-button:disabled {
+  --glow: 0;
+  cursor: not-allowed;
+  opacity: 0.55;
+  filter: saturate(0.3);
+  animation: none;
+}
+
+@keyframes ma-breathe {
+  0%,
+  100% {
+    --glow: 0.34;
+  }
+  50% {
+    --glow: 0.62;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-button {
+    transition: none;
+    animation: none;
+  }
+}
