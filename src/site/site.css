@@ -76,14 +76,6 @@ html[data-material="oak"] body {
   display: grid;
   gap: 3.2rem;
 }
-.site__intro {
-  display: grid;
-  gap: 1rem;
-  padding: 2rem 0 1rem;
-}
-.site__lede {
-  max-width: 36rem;
-}
 .site__section {
   scroll-margin-top: 5rem;
 }
@@ -123,5 +115,81 @@ html[data-material="oak"] body {
     position: static;
     grid-auto-flow: column;
     overflow-x: auto;
+  }
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(12rem, 1fr);
+  align-items: center;
+  gap: 3rem;
+  min-height: 34rem;
+  padding: 2rem 0 3rem;
+}
+.hero__copy {
+  display: grid;
+  gap: 1.3rem;
+  justify-items: start;
+}
+.hero__title {
+  font-size: clamp(3rem, 7vw, 6rem);
+}
+.hero__lede {
+  max-width: 32rem;
+  font-size: 1.3rem;
+}
+/* A standing stone split by deep fractures; the crystal inside breathes slowly. */
+.hero__monolith {
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+  width: min(17rem, 100%);
+  aspect-ratio: 0.55;
+  animation: hero-breathe 9s ease-in-out infinite;
+}
+.hero__monolith::before {
+  content: "";
+  position: absolute;
+  inset: 70% -40% -14%;
+  z-index: -2;
+  background: radial-gradient(closest-side, var(--ma-energy), transparent);
+  opacity: calc(var(--glow) * 0.35);
+  filter: blur(18px);
+}
+.hero__monolith .ma-fractures__spill {
+  stroke-width: 16;
+}
+.hero__monolith .ma-fractures__split {
+  stroke-width: 2.4;
+}
+.hero__monolith .ma-fractures__light {
+  stroke-width: 3.6;
+}
+.hero__monolith .ma-fractures__core {
+  stroke-width: 1.3;
+}
+@keyframes hero-breathe {
+  0%,
+  100% {
+    --glow: 0.55;
+  }
+  50% {
+    --glow: 0.95;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__monolith {
+    --glow: 0.8;
+    animation: none;
+  }
+}
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero__monolith {
+    width: 11rem;
   }
 }

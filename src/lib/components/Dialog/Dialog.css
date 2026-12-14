@@ -1,0 +1,99 @@
+.ma-dialog {
+  --_veil: rgb(30 56 58 / 0.32);
+  width: min(34rem, calc(100vw - 2rem));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ma-text);
+  overflow: visible;
+}
+[data-material="oak"] .ma-dialog {
+  --_veil: rgb(8 3 1 / 0.6);
+}
+.ma-dialog::backdrop {
+  background: var(--_veil);
+  backdrop-filter: blur(3px) saturate(0.8);
+}
+.ma-dialog[open]::backdrop {
+  animation: ma-dialog-dim 0.5s ease-out;
+}
+
+.ma-dialog__slab {
+  --glow: 0.3;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 1.1rem;
+  padding: 2.2rem 2.4rem 2.4rem;
+}
+.ma-dialog[open] .ma-dialog__slab {
+  animation: ma-dialog-settle 0.75s var(--ma-ease);
+}
+/* A second, softer shadow that tightens under the slab as it comes down. */
+.ma-dialog__shadow {
+  position: absolute;
+  inset: 6% 4% -2%;
+  z-index: -2;
+  background: var(--ma-split);
+  opacity: 0;
+  filter: blur(26px);
+  pointer-events: none;
+}
+.ma-dialog[open] .ma-dialog__shadow {
+  animation: ma-dialog-shadow 0.75s var(--ma-ease);
+}
+
+.ma-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.ma-dialog__title {
+  font-size: 2rem;
+}
+.ma-dialog__body {
+  font: 400 1.1rem/1.55 var(--ma-serif);
+  filter: var(--ma-carve);
+}
+.ma-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 0.6rem;
+}
+
+@keyframes ma-dialog-settle {
+  from {
+    --glow: 0;
+    translate: 0 -2.2rem;
+    scale: 1.04;
+  }
+  70% {
+    --glow: 1;
+  }
+}
+@keyframes ma-dialog-shadow {
+  from {
+    opacity: 0.55;
+    translate: 0 4rem;
+    scale: 1.15;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes ma-dialog-dim {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-dialog[open] .ma-dialog__slab,
+  .ma-dialog[open] .ma-dialog__shadow,
+  .ma-dialog[open]::backdrop {
+    animation: none;
+  }
+}

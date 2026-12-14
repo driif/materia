@@ -1,0 +1,82 @@
+.ma-epigraph {
+  --_char: var(--ma-ink-strong);
+  /* The groove of a deep cut: in shade under its upper wall, lit from inside towards its floor. */
+  --_cut: linear-gradient(172deg, var(--_char) 22%, var(--ma-energy-deep) 55%, var(--ma-energy) 78%, var(--ma-core));
+
+  position: relative;
+  max-width: 38rem;
+  margin: 0;
+  padding: 0.4rem 0 0 4.4rem;
+}
+[data-material="oak"] .ma-epigraph {
+  --_char: #1a0a03;
+}
+.ma-epigraph--drop {
+  padding-left: 0;
+}
+
+/* The mark is cut deep: its groove holds the crystal's light. */
+.ma-epigraph__mark {
+  position: absolute;
+  top: -0.9rem;
+  left: -0.2rem;
+  /* The glyph fills only the upper part of its line box; fit the light to it. */
+  background: var(--_cut) 0 14% / 100% 36% no-repeat;
+  background-clip: text;
+  color: transparent;
+  font: 400 7.5rem/1 var(--ma-serif);
+  filter: var(--ma-carve) drop-shadow(0 1px 3px color-mix(in oklch, var(--ma-energy) 40%, transparent));
+  user-select: none;
+}
+
+.ma-epigraph__quote {
+  margin: 0;
+  color: var(--ma-text);
+  font: 400 1.42rem/1.5 var(--ma-serif);
+  filter: var(--ma-carve);
+}
+.ma-epigraph__quote > :first-child {
+  margin-top: 0;
+}
+.ma-epigraph__quote > :last-child {
+  margin-bottom: 0;
+}
+.ma-epigraph--drop .ma-epigraph__quote {
+  font-size: 1.22rem;
+}
+.ma-epigraph--drop .ma-epigraph__quote::first-letter {
+  float: left;
+  margin: 0.06em 0.12em 0 0;
+  background: var(--_cut);
+  background-clip: text;
+  color: transparent;
+  font-size: 4.3em;
+  line-height: 0.8;
+}
+
+/* A short cut rule leads into the attribution. */
+.ma-epigraph__by {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.1rem;
+  color: var(--ma-ink);
+  font: 700 0.78rem/1.3 var(--ma-serif);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  filter: var(--ma-carve);
+}
+.ma-epigraph__by::before {
+  content: "";
+  flex: none;
+  width: 2.2rem;
+  height: 1px;
+  background: currentColor;
+}
+.ma-epigraph__by cite {
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: none;
+  font-size: 1.08rem;
+  font-weight: 400;
+}

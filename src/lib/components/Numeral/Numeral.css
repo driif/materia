@@ -1,0 +1,66 @@
+.ma-numeral {
+  --glow: 0.12;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  justify-items: start;
+  gap: 0.5rem;
+  min-width: 11rem;
+  margin: 0;
+  padding: 1.5rem 2rem 1.6rem;
+  transition: --glow 1.6s var(--ma-ease);
+}
+/* Light runs through the carving while the count climbs, then settles back into the stone. */
+.ma-numeral[data-counting] {
+  --glow: 1;
+  transition-duration: 0.3s;
+}
+
+.ma-numeral__figure {
+  color: color-mix(in oklch, var(--ma-ink-strong), var(--ma-fire) calc(var(--glow) * 70%));
+  font: 400 3.4rem / 0.9 var(--ma-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.01em;
+  filter: var(--ma-carve) drop-shadow(0 0 calc(var(--glow) * 6px) color-mix(in oklch, var(--ma-energy) calc(var(--glow) * 100%), transparent));
+}
+
+.ma-numeral__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  color: var(--ma-ink);
+  font: 700 0.72rem / 1.2 var(--ma-serif);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  filter: var(--ma-carve);
+}
+
+.ma-numeral__delta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  color: var(--ma-ink-strong);
+  letter-spacing: 0.08em;
+}
+.ma-numeral__delta svg {
+  width: 0.75em;
+  height: 0.75em;
+  overflow: visible;
+}
+/* The arrow is cut through to the crystal: rising light up, a red fault down. */
+.ma-numeral__delta path {
+  fill: var(--ma-energy);
+  filter: drop-shadow(0 0 2px var(--ma-energy));
+}
+.ma-numeral__delta[data-trend="down"] path {
+  fill: var(--ma-danger);
+  filter: drop-shadow(0 0 2px var(--ma-danger));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-numeral {
+    transition: none;
+  }
+}

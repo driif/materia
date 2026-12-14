@@ -1,0 +1,137 @@
+.ma-relic {
+  --glow: 0.12;
+
+  position: relative;
+  width: 17rem;
+  max-width: 100%;
+  perspective: 1400px;
+  transition: --glow 0.5s var(--ma-ease);
+}
+@media (hover: hover) {
+  .ma-relic:hover {
+    --glow: 0.8;
+  }
+}
+.ma-relic:has(.ma-relic__turn:focus-visible) {
+  --glow: 0.7;
+}
+
+.ma-relic__body {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.9s var(--ma-ease);
+}
+.ma-relic[data-flipped] .ma-relic__body {
+  transform: rotateY(180deg);
+}
+
+.ma-relic__face {
+  position: relative;
+  isolation: isolate;
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 20rem;
+  padding: 2.6rem 2rem 2.4rem;
+  text-align: center;
+  backface-visibility: hidden;
+}
+.ma-relic__face--back {
+  justify-content: flex-start;
+  text-align: left;
+  align-items: stretch;
+  transform: rotateY(180deg);
+}
+/* The back of the same stone: its outline is the front's, mirrored. Only the shape flips; the
+   lighting filter sits on the parent, so light still falls from the top left. */
+.ma-relic__face--back .ma-piece__side,
+.ma-relic__face--back .ma-piece__face,
+.ma-relic__face--back .ma-fractures {
+  scale: -1 1;
+}
+
+.ma-relic__sigil {
+  display: grid;
+  place-items: center;
+  width: 7.5rem;
+  height: 7.5rem;
+  margin: 0.4rem 0 1.6rem;
+  color: color-mix(in oklch, var(--ma-ink-strong), var(--ma-fire) calc(var(--glow) * 70%));
+  filter: var(--ma-carve) drop-shadow(0 0 calc(var(--glow) * 6px) color-mix(in oklch, var(--ma-energy) calc(var(--glow) * 100%), transparent));
+}
+.ma-relic__sigil svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ma-relic__groove {
+  stroke: var(--ma-ink-strong);
+  stroke-width: 0.75;
+}
+.ma-relic__fire {
+  stroke: var(--ma-fire);
+  stroke-width: 0.45;
+  opacity: var(--glow);
+}
+
+.ma-relic__title {
+  margin: 0;
+  color: var(--ma-ink-strong);
+  font: 400 2rem/1.1 var(--ma-serif);
+  filter: var(--ma-title);
+}
+[data-material="oak"] .ma-relic__title {
+  color: #2a1206;
+}
+
+.ma-relic__back-title {
+  margin: 0 0 1.2rem;
+  text-align: center;
+}
+.ma-relic__details {
+  flex: 1;
+  color: var(--ma-text);
+  font: 400 1.02rem/1.5 var(--ma-serif);
+  filter: var(--ma-carve);
+}
+.ma-relic__details > :first-child {
+  margin-top: 0;
+}
+
+.ma-relic__hint {
+  margin-top: auto;
+  padding-top: 1.4rem;
+  align-self: center;
+  color: var(--ma-ink);
+  font: 700 0.64rem/1 var(--ma-serif);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  filter: var(--ma-carve);
+}
+
+/* The whole tablet is the handle. */
+.ma-relic__turn {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ma-relic__turn:focus-visible {
+  outline: 1.5px solid var(--ma-focus);
+  outline-offset: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-relic,
+  .ma-relic__body {
+    transition: none;
+  }
+}

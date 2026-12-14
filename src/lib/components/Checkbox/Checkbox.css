@@ -1,0 +1,109 @@
+.ma-check {
+  --_s: 1.8rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ma-check__input {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  z-index: 1;
+  width: var(--_s);
+  height: var(--_s);
+  margin: 0;
+  translate: 0 -50%;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.ma-check__socket {
+  --glow: 0;
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: var(--_s);
+  height: var(--_s);
+  transition: --glow 0.5s var(--ma-ease);
+}
+/* Light from the crystal falling on the socket floor and walls. */
+.ma-check__socket::after {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  background: radial-gradient(closest-side, var(--ma-energy), transparent);
+  opacity: calc(var(--glow) * var(--ma-spill));
+  mix-blend-mode: var(--ma-spill-blend);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .ma-check:hover .ma-check__socket {
+    --glow: 0.3;
+  }
+}
+.ma-check__input:checked + .ma-check__socket {
+  --glow: 1;
+}
+.ma-check__input:focus-visible + .ma-check__socket {
+  outline: 1.5px solid var(--ma-focus);
+  outline-offset: 4px;
+}
+
+.ma-check__crystal {
+  position: absolute;
+  inset: 13%;
+  z-index: 1;
+  width: 74%;
+  height: 74%;
+  opacity: 0;
+  scale: 1.35;
+  translate: 0 -3px;
+  filter: drop-shadow(0 1px 0.6px rgb(0 0 0 / 0.45)) drop-shadow(0 0 calc(var(--glow) * 6px) color-mix(in oklch, var(--ma-energy) calc(var(--glow) * 100%), transparent));
+  transition:
+    opacity 0.25s ease,
+    scale 0.35s var(--ma-ease),
+    translate 0.35s var(--ma-ease);
+}
+.ma-check__input:checked + .ma-check__socket .ma-check__crystal {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+}
+.ma-check__crystal polygon {
+  fill: color-mix(in oklch, var(--ma-energy-deep), var(--ma-core) calc(var(--_l, 0.5) * 100%));
+  stroke: color-mix(in oklch, var(--ma-core) 60%, transparent);
+  stroke-width: 0.35;
+  stroke-linejoin: round;
+}
+.ma-check__crystal .ma-check__table {
+  fill: color-mix(in oklch, var(--ma-energy), var(--ma-core) 45%);
+}
+.ma-check__glint {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.ma-check__label {
+  color: var(--ma-text);
+  font: 400 1.12rem/1.35 var(--ma-serif);
+  filter: var(--ma-carve);
+}
+
+.ma-check:has(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.55;
+  filter: saturate(0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-check__socket,
+  .ma-check__crystal {
+    transition: none;
+  }
+}

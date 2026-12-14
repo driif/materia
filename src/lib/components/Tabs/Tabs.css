@@ -1,0 +1,100 @@
+.ma-tabs {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.ma-tabs__rail {
+  position: relative;
+  isolation: isolate;
+  padding: 0.6rem 1rem 0;
+}
+/* The slot the tablets stand in; its lower lip shows below them. */
+.ma-tabs__groove {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1.5rem;
+  isolation: isolate;
+}
+.ma-tabs__list {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 0.7rem;
+  /* Cut the tablets off at the slot line, so they read as standing in it. */
+  clip-path: inset(-3rem -3rem 0.7rem -3rem);
+}
+
+/* Shade inside the slot, over the feet of the tablets. */
+.ma-tabs__list::after {
+  content: "";
+  position: absolute;
+  inset: auto -1rem 0.7rem;
+  height: 0.9rem;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--ma-split) 45%, transparent));
+  pointer-events: none;
+}
+
+.ma-tabs__tab {
+  --glow: 0;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.4rem;
+  padding: 0 1.7rem 0.7rem;
+  border: 0;
+  background: none;
+  color: var(--ma-ink);
+  font: 700 0.86rem/1 var(--ma-serif);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  translate: 0 0.55rem;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    --glow 0.45s var(--ma-ease),
+    translate 0.4s var(--ma-ease);
+}
+.ma-tabs__label {
+  --_beam: color-mix(in srgb, var(--ma-energy) calc(var(--glow) * 100%), transparent);
+  filter: var(--ma-carve) drop-shadow(0 0 calc(var(--glow) * 4px) var(--_beam));
+  color: color-mix(in oklch, var(--ma-ink), var(--ma-fire) calc(var(--glow) * 45%));
+}
+@media (hover: hover) {
+  .ma-tabs__tab:hover {
+    --glow: 0.55;
+    translate: 0 0.35rem;
+  }
+}
+.ma-tabs__tab[aria-selected="true"] {
+  --glow: 1;
+  translate: 0 -0.15rem;
+  color: var(--ma-ink-strong);
+}
+.ma-tabs__tab:focus-visible {
+  outline: 1.5px solid var(--ma-focus);
+  outline-offset: 3px;
+}
+
+.ma-tabs__panel {
+  position: relative;
+  isolation: isolate;
+  padding: 1.6rem 1.9rem 1.8rem;
+  color: var(--ma-text);
+  font: 400 1.08rem/1.55 var(--ma-serif);
+}
+.ma-tabs__content {
+  filter: var(--ma-carve);
+}
+.ma-tabs__panel:focus-visible {
+  outline: 1.5px solid var(--ma-focus);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-tabs__tab {
+    transition: none;
+  }
+}

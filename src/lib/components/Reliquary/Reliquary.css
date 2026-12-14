@@ -1,0 +1,148 @@
+/* A stone case with square cells cut into it. */
+.ma-reliquary {
+  --_cell: 4.9rem;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(var(--_columns), var(--_cell));
+  grid-auto-rows: var(--_cell);
+  gap: 0.75rem;
+  width: max-content;
+  max-width: 100%;
+  padding: 1.6rem;
+}
+
+.ma-reliquary__cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.ma-reliquary__pit {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+
+/* A rune-cut stone; the carving burns when it is lifted or under the hand. */
+.ma-reliquary__relic {
+  --glow: 0.12;
+  position: relative;
+  z-index: 2;
+  width: 76%;
+  height: 76%;
+  transition:
+    --glow 0.4s var(--ma-ease),
+    scale 0.3s var(--ma-ease),
+    rotate 0.3s var(--ma-ease),
+    translate 0.3s var(--ma-ease);
+}
+.ma-reliquary__relic[data-rare] {
+  --glow: 0.55;
+  --_energy: var(--ma-rare);
+  --_core: var(--ma-rare-core);
+}
+.ma-reliquary__grip {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ma-reliquary__grip:focus-visible {
+  outline: 1.5px solid var(--ma-focus);
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  .ma-reliquary__relic:not([data-lifted]):has(.ma-reliquary__grip:hover) {
+    --glow: 0.75;
+  }
+}
+
+.ma-reliquary__rune {
+  width: 34%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ma-reliquary__groove {
+  stroke: var(--ma-ink-strong);
+  stroke-width: 1.3;
+  filter: var(--ma-carve);
+}
+.ma-reliquary__fire {
+  stroke: color-mix(in oklch, var(--_core, var(--ma-fire)), white 10%);
+  stroke-width: 0.8;
+  opacity: var(--glow);
+  filter: drop-shadow(0 0 1.2px var(--_energy, var(--ma-energy)))
+    drop-shadow(0 0 4px var(--_energy, var(--ma-energy)));
+}
+
+.ma-reliquary__relic[data-lifted] {
+  --glow: 1;
+  z-index: 6;
+  translate: 0 -5px;
+  scale: 1.1;
+  rotate: -2deg;
+}
+.ma-reliquary__relic[data-lifted] .ma-piece__body {
+  filter: var(--ma-bevel-sm) var(--_lift-cast);
+}
+.ma-reliquary__relic[data-lifted] .ma-reliquary__grip {
+  cursor: grabbing;
+}
+.ma-reliquary__relic[data-lifted="keyboard"] {
+  transition:
+    --glow 0.4s var(--ma-ease),
+    scale 0.3s var(--ma-ease),
+    rotate 0.3s var(--ma-ease),
+    translate 0.3s var(--ma-ease),
+    transform 0.32s var(--ma-ease);
+}
+.ma-reliquary {
+  --_lift-cast: drop-shadow(0 2px 1.5px rgb(26 48 50 / 0.3)) drop-shadow(0 14px 12px rgb(26 48 50 / 0.22))
+    drop-shadow(0 28px 26px rgb(26 48 50 / 0.18));
+}
+[data-material="oak"] .ma-reliquary {
+  --_lift-cast: drop-shadow(0 2px 1.5px rgb(0 0 0 / 0.7)) drop-shadow(0 14px 14px rgb(0 0 0 / 0.5))
+    drop-shadow(0 30px 30px rgb(0 0 0 / 0.45));
+}
+/* A cell the held relic hovers over: light from the carving falls into it. */
+.ma-reliquary__cell[data-over] .ma-reliquary__pit {
+  filter: drop-shadow(0 0 6px color-mix(in oklch, var(--ma-energy) 55%, transparent));
+}
+
+.ma-reliquary__relic[data-settling] {
+  z-index: 5;
+  animation: ma-reliquary-settle 0.5s var(--ma-ease);
+}
+@keyframes ma-reliquary-settle {
+  0% {
+    translate: var(--_settle-x) var(--_settle-y);
+    scale: 1.08;
+  }
+  75% {
+    translate: 0 1px;
+    scale: 0.97;
+  }
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-reliquary__relic,
+  .ma-reliquary__relic[data-lifted="keyboard"] {
+    transition: none;
+  }
+  .ma-reliquary__relic[data-settling] {
+    animation: none;
+  }
+}

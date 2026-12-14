@@ -1,0 +1,130 @@
+.ma-dial {
+  --glow: 0.3;
+  --_s: 12rem;
+
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: var(--_s);
+  height: var(--_s);
+  border-radius: 50%;
+  outline: none;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  transition: --glow 0.4s var(--ma-ease);
+}
+@media (hover: hover) {
+  .ma-dial:hover {
+    --glow: 0.7;
+  }
+}
+.ma-dial:focus-visible {
+  --glow: 0.85;
+  outline: 1.5px solid var(--ma-focus);
+  outline-offset: 6px;
+}
+.ma-dial:active {
+  --glow: 1;
+  cursor: grabbing;
+}
+
+.ma-dial__ticks,
+.ma-dial__fire {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  stroke-linecap: round;
+}
+.ma-dial__ticks {
+  stroke: var(--ma-ink-strong);
+  stroke-width: 2.4;
+  filter: var(--ma-carve);
+}
+.ma-dial__fire {
+  stroke: var(--ma-energy);
+  stroke-width: 1.3;
+  opacity: calc(0.35 + var(--glow) * 0.65);
+  filter: drop-shadow(0 0 1.5px var(--ma-energy)) drop-shadow(0 0 4px var(--ma-energy));
+}
+
+.ma-dial__numeral {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: var(--ma-ink);
+  font: 700 calc(var(--_s) * 0.075) / 1 var(--ma-serif);
+  font-variant-numeric: lining-nums;
+  filter: var(--ma-carve);
+  transform: translate(-50%, -50%) rotate(var(--_a)) translateY(calc(var(--_s) * -0.4)) rotate(calc(-1 * var(--_a)));
+}
+.ma-dial__numeral[data-lit] {
+  color: var(--ma-ink-strong);
+}
+
+.ma-dial__socket,
+.ma-dial__knob {
+  position: absolute;
+  isolation: isolate;
+}
+.ma-dial__socket {
+  inset: 22%;
+}
+.ma-dial__knob {
+  inset: 24.5%;
+}
+/* A worn, domed top catching the window light. */
+.ma-dial__knob::after {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, rgb(255 255 255 / 0.3), transparent 45%),
+    radial-gradient(circle at 50% 50%, transparent 55%, rgb(0 0 0 / 0.12) 72%, transparent 74%);
+  pointer-events: none;
+}
+[data-material="oak"] .ma-dial__knob::after {
+  background:
+    radial-gradient(circle at 34% 30%, rgb(255 200 150 / 0.14), transparent 45%),
+    radial-gradient(circle at 50% 50%, transparent 55%, rgb(0 0 0 / 0.3) 72%, transparent 74%);
+}
+
+.ma-dial__notch,
+.ma-dial__light {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke-linecap: round;
+}
+.ma-dial__notch {
+  filter: var(--ma-carve);
+}
+.ma-dial__notch svg {
+  stroke: var(--ma-ink-strong);
+  stroke-width: 7;
+}
+.ma-dial__notch svg,
+.ma-dial__light {
+  width: 100%;
+  height: 100%;
+  transition: rotate 0.15s var(--ma-ease);
+}
+.ma-dial__light {
+  stroke: var(--ma-energy);
+  stroke-width: 3.6;
+  opacity: calc(0.55 + var(--glow) * 0.45);
+  filter: drop-shadow(0 0 2px var(--ma-energy)) drop-shadow(0 0 calc(2px + var(--glow) * 6px) var(--ma-energy));
+}
+.ma-dial__core {
+  stroke: var(--ma-core);
+  stroke-width: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-dial,
+  .ma-dial__notch svg,
+  .ma-dial__light {
+    transition: none;
+  }
+}

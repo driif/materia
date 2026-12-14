@@ -66,7 +66,7 @@ export function useDragList({ containers, slots = false, onDrop, announce }: Opt
   const [message, setMessage] = useState('');
   const dragRef = useRef<Drag | null>(null);
   const press = useRef<{ item: string; id: number; x: number; y: number } | null>(null);
-  const settle = useRef<{ item: string; rect: DOMRect; focus: boolean } | null>(null);
+  const settle = useRef<{ item: string; rect: DOMRect; focus: boolean; pointer: boolean } | null>(null);
   const [elements] = useState(() => ({
     items: new Map<string, HTMLElement>(),
     containers: new Map<string, HTMLElement>(),
@@ -79,7 +79,8 @@ export function useDragList({ containers, slots = false, onDrop, announce }: Opt
     const landed = settle.current;
     if (!landed) return;
     settle.current = null;
-    if (landed.focus) elements.handles.get(landed.item)?.focus();
+    // A pointer drop keeps focus for keyboard follow-up, without drawing the keyboard focus ring.
+    if (landed.focus) elements.handles.get(landed.item)?.focus({ focusVisible: !landed.pointer });
     const el = elements.items.get(landed.item);
     if (!el) return;
     el.removeAttribute('data-settling');
@@ -177,7 +178,7 @@ export function useDragList({ containers, slots = false, onDrop, announce }: Opt
     const handle = elements.handles.get(d.item);
     if (el) {
       const focus = handle !== undefined && handle === handle.ownerDocument.activeElement;
-      settle.current = { item: d.item, rect: el.getBoundingClientRect(), focus };
+      settle.current = { item: d.item, rect: el.getBoundingClientRect(), focus, pointer: d.pointer };
     }
     update(null);
   }
@@ -309,7 +310,7 @@ export function useDragList({ containers, slots = false, onDrop, announce }: Opt
       onPointerDown: (event: PointerEvent<HTMLElement>) => {
         if (dragRef.current || press.current || event.button !== 0) return;
         event.preventDefault();
-        event.currentTarget.focus();
+        event.currentTarget.focus({ focusVisible: false });
         event.currentTarget.setPointerCapture(event.pointerId);
         press.current = { item, id: event.pointerId, x: event.clientX, y: event.clientY };
       },

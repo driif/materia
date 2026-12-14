@@ -1,0 +1,105 @@
+.ma-moon-phase {
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+  width: max-content;
+  max-width: 100%;
+}
+.ma-moon-phase__disc {
+  --glow: 0.9;
+  --_s: 10rem;
+}
+
+.ma-moon {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: var(--_s);
+  height: var(--_s);
+}
+.ma-moon__stone,
+.ma-moon__stone > *,
+.ma-moon svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ma-moon__night,
+.ma-moon__light,
+.ma-moon__veins {
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+
+/* The side turned away: the stone in its own shade. */
+.ma-moon__night {
+  background: var(--_night);
+  mix-blend-mode: multiply;
+}
+/* Crystal light coming up through the stone: the material itself tinted and lit from behind,
+   so its veins or grain still show, brightest in the depth of the disc. */
+.ma-moon__light {
+  background:
+    radial-gradient(circle at 50% 50%, var(--_bloom), transparent 62%),
+    radial-gradient(circle at 50% 50%, transparent 50%, var(--ma-energy-deep) 78%),
+    linear-gradient(var(--ma-energy), var(--ma-energy)),
+    var(--ma-stone) var(--tx, 0) var(--ty, 0) / var(--ma-stone-size);
+  background-blend-mode: screen, multiply, multiply, normal;
+  opacity: calc((0.35 + var(--glow) * 0.65) * var(--_light));
+  mix-blend-mode: var(--_blend);
+  transition: opacity 0.5s var(--ma-ease);
+}
+.ma-moon .ma-fractures__light {
+  stroke-width: 2.4;
+}
+
+.ma-moon-phase {
+  --_night: rgb(70 100 104 / 0.18);
+  --_bloom: rgb(255 255 255 / 0.85);
+  --_light: 0.62;
+  --_blend: multiply;
+}
+[data-material="oak"] .ma-moon-phase {
+  --_night: rgb(30 14 6 / 0.7);
+  --_bloom: color-mix(in oklch, var(--ma-core) 55%, transparent);
+  --_light: 1;
+  --_blend: color-dodge;
+}
+
+.ma-moon-phase__picks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+}
+.ma-moon-phase__pick {
+  --glow: 0.3;
+  --_s: 2.7rem;
+  display: block;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    --glow 0.4s var(--ma-ease),
+    transform 0.15s ease;
+}
+@media (hover: hover) {
+  .ma-moon-phase__pick:hover {
+    --glow: 0.7;
+  }
+}
+.ma-moon-phase__pick:has(:checked) {
+  --glow: 1;
+  transform: translateY(-3px);
+}
+.ma-moon-phase__pick:has(:focus-visible) {
+  outline: 1.5px solid var(--ma-focus);
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-moon__light,
+  .ma-moon-phase__pick {
+    transition: none;
+  }
+}

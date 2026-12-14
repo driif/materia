@@ -44,10 +44,12 @@ export function Piece({
     const clip = shape === 'pebble' ? pebble(seed, rough) : silhouette(seed, aspect, rough).clip;
     return { '--cut': clip, '--tx': from.x, '--ty': from.y } as CSSProperties;
   }, [seed, shape, aspect, rough]);
-  const paths = useMemo(
-    () => (fractures ? cracks(seed, fractures, grain && shape === 'slab' ? reach * 1.4 : reach, grain && shape === 'slab') : []),
-    [seed, fractures, reach, grain, shape],
-  );
+  const paths = useMemo(() => {
+    if (!fractures) return [];
+    const slab = shape === 'slab';
+    const stretch = slab ? Math.max(0.35, Math.min(1.6, aspect / 2)) : 1;
+    return cracks(seed, fractures, grain && slab ? reach * 1.4 : reach, grain && slab, stretch, !slab);
+  }, [seed, fractures, reach, grain, shape, aspect]);
   return (
     <span
       className={`ma-piece ma-piece--${depth}${sunken ? ' ma-piece--sunken' : ''}`}

@@ -1,0 +1,70 @@
+.ma-vein {
+  --glow: 0.8;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 2.3rem;
+}
+
+.ma-vein__vein,
+.ma-vein__vein > span,
+.ma-vein__fill {
+  position: absolute;
+  inset: 0;
+}
+.ma-vein__crack .ma-fractures__split {
+  stroke-width: 2;
+}
+
+/* Light reaches as far as the work has: the vein's layers are cut at the front. */
+.ma-vein .ma-vein__fill {
+  clip-path: inset(-100% calc(100% - var(--_done) * 100%) -100% 0);
+  transition: clip-path 0.8s var(--ma-ease);
+}
+.ma-vein__spill {
+  opacity: calc(var(--glow) * var(--ma-spill));
+  mix-blend-mode: var(--ma-spill-blend);
+  filter: blur(5px);
+}
+.ma-vein__glow {
+  filter: blur(1.6px);
+}
+.ma-vein .ma-fractures__spill,
+.ma-vein .ma-fractures__light {
+  opacity: 1;
+  mix-blend-mode: normal;
+}
+.ma-vein__glow .ma-fractures__light {
+  opacity: var(--glow);
+}
+.ma-vein .ma-fractures__core {
+  stroke-width: 1.1;
+}
+
+.ma-vein--seeking .ma-vein__vein .ma-vein__fill {
+  animation: ma-vein-seek 2.6s ease-in-out infinite;
+  transition: none;
+}
+@keyframes ma-vein-seek {
+  from {
+    clip-path: inset(-100% 100% -100% -35%);
+  }
+  to {
+    clip-path: inset(-100% -35% -100% 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-vein .ma-vein__fill {
+    transition: none;
+  }
+  /* Light held still along the whole vein, dimmer, instead of running. */
+  .ma-vein--seeking {
+    --glow: 0.45;
+  }
+  .ma-vein--seeking .ma-vein__vein .ma-vein__fill {
+    animation: none;
+    clip-path: none;
+  }
+}

@@ -1,0 +1,144 @@
+.ma-field {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.ma-field__label {
+  justify-self: start;
+  padding-left: 0.2rem;
+}
+
+.ma-field__groove {
+  --glow: var(--_rest, 0);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  transition: --glow 0.5s var(--ma-ease);
+}
+@media (hover: hover) {
+  .ma-field__groove:hover {
+    --glow: max(var(--_rest, 0), 0.28);
+  }
+}
+.ma-field__groove:focus-within {
+  --glow: 1;
+}
+.ma-field--error {
+  --_rest: 0.5;
+  --_energy: var(--ma-danger);
+  --_core: var(--ma-danger-core);
+}
+
+/* Light seeping in where the groove was cut from the surface; clipped so it only falls inward. */
+.ma-field__seam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  clip-path: var(--_cut);
+  fill: none;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.ma-field__seam--seep {
+  mask-image: var(--_seep);
+}
+.ma-field__seam polygon {
+  vector-effect: non-scaling-stroke;
+}
+.ma-field__seam-spill {
+  stroke: var(--_energy, var(--ma-energy));
+  stroke-width: 18;
+  opacity: calc(var(--glow) * var(--ma-spill));
+  mix-blend-mode: var(--ma-spill-blend);
+}
+.ma-field__seam-light {
+  stroke: var(--_energy, var(--ma-energy));
+  stroke-width: 5;
+  opacity: var(--glow);
+}
+.ma-field__seam-edge {
+  stroke: var(--_core, var(--ma-core));
+  stroke-width: 1.4;
+  opacity: min(1, calc(var(--glow) * 1.4));
+}
+
+/* What is typed reads as ink laid into the cut. */
+.ma-field__input {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 3.3rem;
+  margin: 0;
+  padding: 0.85rem 1.25rem 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--ma-ink-strong);
+  caret-color: var(--_energy, var(--ma-focus));
+  font: 400 1.14rem/1.4 var(--ma-serif);
+  letter-spacing: 0.01em;
+  filter: var(--ma-carve);
+  outline: none;
+}
+.ma-field__input::placeholder {
+  color: var(--ma-ink);
+  opacity: 0.55;
+  font-style: italic;
+}
+.ma-field__input::selection {
+  background: color-mix(in oklch, var(--_energy, var(--ma-energy)) 35%, transparent);
+}
+.ma-field--multiline .ma-field__input {
+  min-height: 8rem;
+  padding-top: 1rem;
+  resize: none;
+  field-sizing: content;
+}
+.ma-field__input:disabled {
+  cursor: not-allowed;
+}
+.ma-field:has(:disabled) {
+  opacity: 0.55;
+  filter: saturate(0.3);
+}
+
+.ma-field__note {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0;
+  padding-left: 0.2rem;
+  color: var(--_note, var(--ma-text-muted));
+  font: 400 0.98rem/1.4 var(--ma-serif);
+  filter: var(--ma-carve);
+}
+.ma-field--error .ma-field__note {
+  --_note: var(--ma-ink-strong);
+}
+/* In dark wood the deep carve shadow fills small letters; pale inlay with a shallow cut stays legible. */
+[data-material="oak"] .ma-field__input,
+[data-material="oak"] .ma-field__note {
+  --_note: var(--ma-ink-strong);
+  filter: none;
+  text-shadow: 0 -1px 0.5px rgb(0 0 0 / 0.7);
+}
+/* A small fault line cut before the message, lit red from inside. */
+.ma-field__fault {
+  flex: none;
+  width: 0.85em;
+  height: 0.85em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ma-danger);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 1.5px var(--ma-danger)) drop-shadow(0 0 3px var(--ma-danger));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-field__groove {
+    transition: none;
+  }
+}

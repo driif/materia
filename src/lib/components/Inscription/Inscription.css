@@ -1,0 +1,41 @@
+.ma-inscription.ma-inscription--lg {
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  line-height: 1.08;
+}
+.ma-inscription.ma-inscription--md {
+  font-size: 1.9rem;
+  line-height: 1.12;
+}
+.ma-inscription.ma-inscription--sm {
+  font-size: 1.4rem;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+/* Burning blurs small letters; at this size oak takes a clean cut into its pale wood instead. */
+[data-material="oak"] .ma-inscription.ma-inscription--sm {
+  color: var(--ma-ink-strong);
+  filter: var(--ma-carve);
+}
+
+/* Light standing in the cut: each letter's groove is in shade under its upper wall and lit
+   from inside towards its floor, one band per line. */
+.ma-inscription.ma-inscription--lit {
+  background: linear-gradient(var(--ma-ink-strong) 34%, var(--ma-energy-deep) 58%, var(--ma-energy) 76%, var(--ma-core) 90%)
+    0 0 / 100% 1lh;
+  background-clip: text;
+  color: transparent;
+  filter: var(--ma-title) drop-shadow(0 1px 3px color-mix(in oklch, var(--ma-energy) 40%, transparent));
+}
+[data-material="oak"] .ma-inscription.ma-inscription--lit {
+  color: #3a1405;
+  filter: var(--ma-title) drop-shadow(0 0 9px color-mix(in oklch, var(--ma-energy) 45%, transparent));
+}
+
+.ma-inscription-group {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+}
+.ma-inscription-group__kicker {
+  margin: 0;
+}

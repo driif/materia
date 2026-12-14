@@ -1,0 +1,406 @@
+.ma-gem-sockets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.4rem 3.4rem;
+}
+
+/* Gem colours are the stones' own, the same in either material. */
+.ma-gem-sockets [data-tint="turquoise"],
+.ma-gem-sockets[data-tint="turquoise"] {
+  --_tint: #22e3cf;
+  --_tint-core: #c6fff7;
+}
+.ma-gem-sockets [data-tint="amethyst"],
+.ma-gem-sockets[data-tint="amethyst"] {
+  --_tint: #a96bff;
+  --_tint-core: #eadbff;
+}
+.ma-gem-sockets [data-tint="garnet"],
+.ma-gem-sockets[data-tint="garnet"] {
+  --_tint: #e8264a;
+  --_tint-core: #ffc6cf;
+}
+.ma-gem-sockets [data-tint="ember"],
+.ma-gem-sockets[data-tint="ember"] {
+  --_tint: #ff6a1f;
+  --_tint-core: #ffe2a6;
+}
+
+/* ---------- The altar ---------- */
+
+.ma-gem-sockets__shrine {
+  display: grid;
+  justify-items: center;
+  gap: 1.4rem;
+}
+.ma-gem-sockets__altar {
+  --glow: calc(0.06 + var(--_filled) * 0.4);
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  width: min(24rem, 86vw);
+  aspect-ratio: 1;
+  transition: --glow 1.2s var(--ma-ease);
+}
+/* Light the awake altar throws onto the surface around it. */
+.ma-gem-sockets__altar::before {
+  content: "";
+  position: absolute;
+  inset: -14%;
+  z-index: -2;
+  background: radial-gradient(closest-side, var(--ma-energy), transparent);
+  opacity: 0;
+  filter: blur(18px);
+  pointer-events: none;
+  transition: opacity 1.6s var(--ma-ease);
+}
+.ma-gem-sockets[data-awake] .ma-gem-sockets__altar {
+  --glow: 1;
+  transition-duration: 2.2s;
+}
+.ma-gem-sockets[data-awake] .ma-gem-sockets__altar::before {
+  opacity: 0.3;
+}
+
+.ma-gem-sockets__channels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ma-gem-sockets__fractures {
+  clip-path: circle(47%);
+}
+.ma-gem-sockets__fractures .ma-fractures__spill {
+  filter: blur(5px);
+}
+.ma-gem-sockets__fractures .ma-fractures__light {
+  filter: blur(1.6px);
+}
+/* Channels cut into the altar between the sockets and to the sigil at its heart. */
+.ma-gem-sockets__groove {
+  stroke-width: 7;
+}
+.ma-gem-sockets__groove .ma-gem-sockets__sigil {
+  stroke-width: 4;
+}
+.ma-gem-sockets__groove--lip {
+  stroke: var(--_groove-lip);
+  translate: 0 1.6px;
+}
+.ma-gem-sockets__groove--floor {
+  stroke: var(--_groove);
+}
+.ma-gem-sockets__groove--shade {
+  stroke: var(--_groove-shade);
+  stroke-width: 3.5;
+  translate: 0 -1.4px;
+  filter: blur(1px);
+}
+.ma-gem-sockets__groove--shade .ma-gem-sockets__sigil {
+  stroke-width: 2;
+}
+.ma-gem-sockets {
+  --_groove: color-mix(in oklch, var(--ma-ink) 30%, transparent);
+  --_groove-lip: rgb(255 255 255 / 0.9);
+  --_groove-shade: color-mix(in oklch, var(--ma-ink-strong) 75%, transparent);
+}
+[data-material="oak"] .ma-gem-sockets {
+  --_groove: rgb(10 4 1 / 0.62);
+  --_groove-lip: rgb(255 200 150 / 0.16);
+  --_groove-shade: rgb(0 0 0 / 0.85);
+}
+/* Light runs out from a seated gem along its channels: a hot core, a coloured glow, and colour
+   soaking into the stone around the cut. */
+.ma-gem-sockets__light path {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.35s ease-in;
+}
+.ma-gem-sockets__light[data-lit] path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.1s var(--ma-ease) 0.32s;
+}
+.ma-gem-sockets__spill {
+  stroke: var(--_tint);
+  stroke-width: 16;
+  filter: blur(5px);
+  opacity: var(--ma-spill);
+  mix-blend-mode: var(--ma-spill-blend);
+}
+.ma-gem-sockets__glow {
+  stroke: var(--_tint);
+  stroke-width: 4;
+  filter: blur(1.6px);
+}
+.ma-gem-sockets__core {
+  stroke: var(--_tint-core);
+  stroke-width: 1.4;
+}
+.ma-gem-sockets[data-awake] .ma-gem-sockets__light {
+  animation: ma-gem-sockets-breathe 5s ease-in-out 1.6s infinite;
+}
+.ma-gem-sockets__sigil-fire {
+  fill: var(--ma-core);
+  stroke: var(--ma-fire);
+  stroke-width: 1.5;
+  opacity: 0;
+  filter: drop-shadow(0 0 2px var(--ma-energy)) drop-shadow(0 0 10px var(--ma-energy));
+  transition: opacity 1.4s var(--ma-ease) 1s;
+}
+.ma-gem-sockets[data-awake] .ma-gem-sockets__sigil-fire {
+  opacity: 1;
+}
+@keyframes ma-gem-sockets-breathe {
+  50% {
+    opacity: 0.62;
+  }
+}
+
+.ma-gem-sockets__status {
+  margin: 0;
+  color: var(--ma-ink);
+  font: 700 0.74rem/1.2 var(--ma-serif);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  filter: var(--ma-carve);
+  transition: color 1.2s var(--ma-ease);
+}
+.ma-gem-sockets[data-awake] .ma-gem-sockets__status {
+  color: color-mix(in oklch, var(--ma-ink-strong), var(--ma-fire) 55%);
+  filter: var(--ma-carve) drop-shadow(0 0 3px var(--ma-energy));
+}
+
+/* ---------- Sockets and the tray of hollows ---------- */
+
+.ma-gem-sockets__socket,
+.ma-gem-sockets__hollow {
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 3.9rem;
+}
+.ma-gem-sockets__socket {
+  position: absolute;
+  translate: -50% -50%;
+}
+.ma-gem-sockets__hollow {
+  position: relative;
+}
+.ma-gem-sockets__pit {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+/* A socket the held gem hovers over catches a little of its light. */
+.ma-gem-sockets__socket::after {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  background: radial-gradient(closest-side, var(--_tint, var(--ma-energy)), transparent);
+  opacity: 0;
+  mix-blend-mode: var(--ma-spill-blend);
+  pointer-events: none;
+  transition: opacity 0.3s var(--ma-ease);
+}
+.ma-gem-sockets__socket[data-over]::after {
+  opacity: 0.45;
+}
+.ma-gem-sockets__socket:has(.ma-gem-sockets__gem:not([data-lifted]))::after {
+  opacity: 0.3;
+}
+
+.ma-gem-sockets__tray-wrap {
+  display: grid;
+  gap: 1rem;
+}
+.ma-gem-sockets__tray-label {
+  margin: 0;
+  color: var(--ma-ink);
+  font: 700 0.74rem/1.2 var(--ma-serif);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  filter: var(--ma-carve);
+}
+.ma-gem-sockets__tray {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 1.1rem 1.3rem;
+  justify-content: start;
+}
+
+/* ---------- The gems ---------- */
+
+.ma-gem-sockets__gem {
+  --glow: 0.35;
+  position: relative;
+  z-index: 2;
+  width: 3.3rem;
+  height: 2.85rem;
+  transition:
+    --glow 0.4s var(--ma-ease),
+    scale 0.3s var(--ma-ease),
+    translate 0.3s var(--ma-ease);
+}
+.ma-gem-sockets__socket .ma-gem-sockets__gem {
+  --glow: 0.85;
+}
+.ma-gem-sockets__grip {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ma-gem-sockets__grip:focus-visible {
+  outline: 1.5px solid var(--ma-focus);
+  outline-offset: 5px;
+}
+@media (hover: hover) {
+  .ma-gem-sockets__gem:has(.ma-gem-sockets__grip:hover) {
+    --glow: 1;
+  }
+}
+
+/* A cabochon of crystal: a sharp glint where the light enters, deep colour at the rim and the
+   light gathering inside the far side, as in a real polished stone. */
+.ma-gem-sockets__gem .ma-piece__face {
+  background:
+    radial-gradient(ellipse 12% 8% at 33% 25%, rgb(255 255 255 / 0.95), transparent),
+    radial-gradient(ellipse 32% 22% at 38% 30%, rgb(255 255 255 / 0.22), transparent),
+    radial-gradient(
+      ellipse 46% 38% at 60% 70%,
+      color-mix(in oklch, var(--_tint-core) calc(25% + var(--glow) * 60%), transparent),
+      transparent
+    ),
+    radial-gradient(
+      circle at 58% 64%,
+      var(--_tint),
+      color-mix(in oklch, var(--_tint), black 45%) 58%,
+      color-mix(in oklch, var(--_tint), black 80%)
+    );
+}
+.ma-gem-sockets__gem .ma-piece__side {
+  background: color-mix(in oklch, var(--_tint), black 60%);
+}
+.ma-gem-sockets__gem .ma-fractures {
+  --_energy: var(--_tint);
+  --_core: var(--_tint-core);
+}
+
+/* Lifted: it rises and throws a long shadow, and the crystal flares. */
+.ma-gem-sockets__gem[data-lifted] {
+  --glow: 1;
+  z-index: 6;
+  translate: 0 -6px;
+  scale: 1.14;
+}
+.ma-gem-sockets__gem[data-lifted] .ma-piece__body {
+  filter: var(--ma-bevel-sm) var(--_lift-cast);
+}
+.ma-gem-sockets__gem[data-lifted] .ma-gem-sockets__grip {
+  cursor: grabbing;
+}
+.ma-gem-sockets__gem[data-lifted="keyboard"] {
+  transition:
+    --glow 0.4s var(--ma-ease),
+    scale 0.3s var(--ma-ease),
+    translate 0.3s var(--ma-ease),
+    transform 0.35s var(--ma-ease);
+}
+.ma-gem-sockets {
+  --_lift-cast: drop-shadow(0 2px 1.5px rgb(26 48 50 / 0.3)) drop-shadow(0 16px 12px rgb(26 48 50 / 0.22))
+    drop-shadow(0 30px 28px rgb(26 48 50 / 0.18));
+}
+[data-material="oak"] .ma-gem-sockets {
+  --_lift-cast: drop-shadow(0 2px 1.5px rgb(0 0 0 / 0.7)) drop-shadow(0 16px 14px rgb(0 0 0 / 0.5))
+    drop-shadow(0 32px 32px rgb(0 0 0 / 0.45));
+}
+
+.ma-gem-sockets__gem[data-settling] {
+  z-index: 5;
+  animation: ma-gem-glide 0.4s var(--ma-ease);
+}
+/* Into a socket it glides, drops the last millimetre with a click and flashes. */
+.ma-gem-sockets__socket .ma-gem-sockets__gem[data-settling] {
+  animation: ma-gem-seat 0.62s var(--ma-ease);
+}
+.ma-gem-sockets__gem::after {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--_tint-core), var(--_tint) 35%, transparent);
+  opacity: 0;
+  mix-blend-mode: var(--ma-spill-blend);
+  pointer-events: none;
+}
+.ma-gem-sockets__socket .ma-gem-sockets__gem[data-settling]::after {
+  animation: ma-gem-flash 0.9s ease-out;
+}
+@keyframes ma-gem-glide {
+  from {
+    translate: var(--_settle-x) var(--_settle-y);
+  }
+}
+@keyframes ma-gem-seat {
+  0% {
+    translate: var(--_settle-x) var(--_settle-y);
+    scale: 1.12;
+  }
+  62% {
+    translate: 0 -3px;
+    scale: 1.06;
+  }
+  80% {
+    translate: 0 1.5px;
+    scale: 0.96;
+  }
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes ma-gem-flash {
+  0%,
+  52% {
+    opacity: 0;
+    scale: 0.5;
+  }
+  62% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-gem-sockets__altar,
+  .ma-gem-sockets__altar::before,
+  .ma-gem-sockets__gem,
+  .ma-gem-sockets__gem[data-lifted="keyboard"],
+  .ma-gem-sockets__light path,
+  .ma-gem-sockets__light[data-lit] path,
+  .ma-gem-sockets__sigil-fire,
+  .ma-gem-sockets__status,
+  .ma-gem-sockets__socket::after {
+    transition: none;
+  }
+  .ma-gem-sockets__gem[data-settling],
+  .ma-gem-sockets__socket .ma-gem-sockets__gem[data-settling],
+  .ma-gem-sockets__socket .ma-gem-sockets__gem[data-settling]::after,
+  .ma-gem-sockets[data-awake] .ma-gem-sockets__light {
+    animation: none;
+  }
+}

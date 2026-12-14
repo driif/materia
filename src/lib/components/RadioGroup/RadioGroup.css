@@ -1,0 +1,120 @@
+.ma-radio-group {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ma-radio-group__legend {
+  margin-bottom: 0.9rem;
+  padding: 0 0 0 0.2rem;
+}
+.ma-radio-group:disabled {
+  opacity: 0.55;
+  filter: saturate(0.3);
+}
+
+.ma-radio {
+  --_s: 1.9rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  justify-self: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ma-radio__input {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  z-index: 1;
+  width: var(--_s);
+  height: var(--_s);
+  margin: 0;
+  translate: 0 -50%;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.ma-radio__socket {
+  --glow: 0;
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: var(--_s);
+  height: var(--_s);
+  transition: --glow 0.5s var(--ma-ease);
+}
+.ma-radio__socket::after {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  background: radial-gradient(closest-side, var(--ma-energy), transparent);
+  opacity: calc(var(--glow) * var(--ma-spill));
+  mix-blend-mode: var(--ma-spill-blend);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .ma-radio:hover .ma-radio__socket {
+    --glow: 0.3;
+  }
+}
+.ma-radio__input:checked + .ma-radio__socket {
+  --glow: 1;
+}
+.ma-radio__input:focus-visible + .ma-radio__socket {
+  outline: 1.5px solid var(--ma-focus);
+  outline-offset: 4px;
+}
+
+/* A domed cabochon: lit from inside, a window highlight top left, a caustic pooled opposite. */
+.ma-radio__gem {
+  position: absolute;
+  inset: 17%;
+  z-index: 1;
+  opacity: 0;
+  scale: 1.4;
+  translate: 0 -3px;
+  filter: drop-shadow(0 1px 0.6px rgb(0 0 0 / 0.45)) drop-shadow(0 0 calc(var(--glow) * 6px) color-mix(in oklch, var(--ma-energy) calc(var(--glow) * 100%), transparent));
+  transition:
+    opacity 0.25s ease,
+    scale 0.35s var(--ma-ease),
+    translate 0.35s var(--ma-ease);
+}
+.ma-radio__gem::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: var(--_gem);
+  background:
+    radial-gradient(circle at 33% 28%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 22%),
+    radial-gradient(ellipse 45% 35% at 64% 76%, color-mix(in oklch, var(--ma-core) 80%, transparent), transparent),
+    radial-gradient(circle at 42% 38%, var(--ma-core), var(--ma-energy) 48%, var(--ma-energy-deep) 92%);
+}
+.ma-radio__input:checked + .ma-radio__socket .ma-radio__gem {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+}
+
+.ma-radio__label {
+  color: var(--ma-text);
+  font: 400 1.12rem/1.35 var(--ma-serif);
+  filter: var(--ma-carve);
+}
+.ma-radio:has(:disabled) {
+  cursor: not-allowed;
+}
+.ma-radio:has(:disabled):not(:disabled *) {
+  opacity: 0.55;
+  filter: saturate(0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-radio__socket,
+  .ma-radio__gem {
+    transition: none;
+  }
+}

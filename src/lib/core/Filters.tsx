@@ -21,17 +21,19 @@ export function Filters() {
         {/* Letters cut into a light surface: a shadow under the upper wall, a lit lower lip. */}
         {carve('ma-carve-light', { shadow: '#061c1c', shadowOpacity: 0.9, lip: '#ffffff', lipOpacity: 0.95 })}
         {/* Letters cut through dark stain into pale wood: deep shadow, a faint warm lip. */}
-        {carve('ma-carve-dark', { shadow: '#000000', shadowOpacity: 0.95, lip: '#ffc890', lipOpacity: 0.16 })}
+        {/* Kept light: at small sizes the inner shadow covers most of each stroke. */}
+        {carve('ma-carve-dark', { shadow: '#000000', shadowOpacity: 0.45, lip: '#ffc890', lipOpacity: 0.16, dy: 0.8 })}
 
         {/* Pyrography: ragged letter edges, a charred groove and a scorched halo in the wood. */}
         {burn('ma-burn', false)}
         {burn('ma-burn-ember', true)}
 
-        {/* Light escaping a crack: a tight core and a soft spill. */}
-        <filter id="ma-crack-glow" x="-50%" y="-50%" width="200%" height="200%">
+        {/* Light escaping a crack: a tight core and a soft spill. Regions in the fracture svg's own
+            0–100 space, since a short crack's bounding box would clip its spill to a patch. */}
+        <filter id="ma-crack-glow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="200" height="200">
           <feGaussianBlur stdDeviation="1.6" />
         </filter>
-        <filter id="ma-crack-spill" x="-50%" y="-50%" width="200%" height="200%">
+        <filter id="ma-crack-spill" filterUnits="userSpaceOnUse" x="-50" y="-50" width="200" height="200">
           <feGaussianBlur stdDeviation="5" />
         </filter>
       </defs>
@@ -76,13 +78,16 @@ function bevel(
   );
 }
 
-function carve(id: string, o: { shadow: string; shadowOpacity: number; lip: string; lipOpacity: number }) {
+function carve(
+  id: string,
+  o: { shadow: string; shadowOpacity: number; lip: string; lipOpacity: number; dy?: number },
+) {
   return (
     <filter id={id} x="-5%" y="-30%" width="110%" height="160%" colorInterpolationFilters="sRGB">
       <feComponentTransfer in="SourceAlpha" result="inv">
         <feFuncA type="table" tableValues="1 0" />
       </feComponentTransfer>
-      <feOffset in="inv" dy="1.3" result="off" />
+      <feOffset in="inv" dy={o.dy ?? 1.3} result="off" />
       <feGaussianBlur in="off" stdDeviation="0.8" result="offBlur" />
       <feFlood floodColor={o.shadow} floodOpacity={o.shadowOpacity} />
       <feComposite in2="offBlur" operator="in" />

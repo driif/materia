@@ -1,0 +1,96 @@
+.ma-pagination {
+  --_lip: rgb(255 255 255 / 0.85);
+}
+[data-material="oak"] .ma-pagination {
+  --_lip: rgb(255 200 150 / 0.14);
+}
+
+.ma-pagination__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ma-pagination__row > li {
+  display: flex;
+}
+
+.ma-pagination__pebble {
+  --glow: 0;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.7rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ma-ink-strong);
+  font: 700 1.12rem/1 var(--ma-serif);
+  font-variant-numeric: lining-nums;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    --glow 0.45s var(--ma-ease),
+    transform 0.12s ease;
+}
+/* The numeral is cut in; light rises into the cut as the stone wakes. */
+.ma-pagination__mark {
+  display: inline-flex;
+  translate: 0 0.06em;
+  color: color-mix(in oklch, var(--ma-ink-strong), var(--ma-fire) calc(var(--glow) * 100%));
+  --_beam: color-mix(in srgb, var(--ma-energy) calc(var(--glow) * 100%), transparent);
+  filter: var(--ma-carve) drop-shadow(0 0 calc(var(--glow) * 2px) var(--_beam))
+    drop-shadow(0 0 calc(var(--glow) * 7px) var(--_beam));
+}
+.ma-pagination__mark svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+@media (hover: hover) {
+  .ma-pagination__pebble:hover:not(:disabled) {
+    --glow: 0.6;
+  }
+}
+.ma-pagination__pebble:focus-visible {
+  --glow: 0.6;
+  outline: 1.5px solid var(--ma-focus);
+  outline-offset: 4px;
+}
+.ma-pagination__pebble:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.ma-pagination__pebble[aria-current="page"] {
+  --glow: 1;
+  transform: translateY(-3px);
+  cursor: default;
+}
+.ma-pagination__pebble:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* A gap: three drill holes in the surface. */
+.ma-pagination__gap {
+  gap: 0.3rem;
+  padding: 0 0.2rem;
+}
+.ma-pagination__gap span {
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ma-split) 70%, transparent);
+  box-shadow: 0 1px 0 var(--_lip);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-pagination__pebble {
+    transition: none;
+  }
+}

@@ -58,7 +58,15 @@ export function silhouette(seed: string, aspect = 3, rough = 1): { clip: string;
  * Fractures in a 100×100 box: each starts at the rim, runs inward in short jagged steps and may
  * fork once. Returned as SVG path data, widest first so the opening of the crack reads deepest.
  */
-export function cracks(seed: string, count = 1, length = 1, grain = false): string[] {
+/** `stretch` widens sideways steps to cancel a wide piece's horizontal squash; ~aspect / 2. */
+export function cracks(
+  seed: string,
+  count = 1,
+  length = 1,
+  grain = false,
+  stretch = 1.6,
+  round = false,
+): string[] {
   const r = random(`${seed}:crack`);
   const paths: string[] = [];
   if (grain) {
@@ -83,7 +91,8 @@ export function cracks(seed: string, count = 1, length = 1, grain = false): stri
   }
   for (let n = 0; n < count; n++) {
     const fromTop = r() < 0.5;
-    let x = r() < 0.5 ? 2 + r() * 16 : 82 + r() * 16;
+    // A round piece has no corners to start from: enter through the rim instead.
+    let x = round ? 30 + r() * 40 : r() < 0.5 ? 2 + r() * 16 : 82 + r() * 16;
     let y = fromTop ? -2 : 102;
     let angle = (fromTop ? 90 : -90) + (r() - 0.5) * 70;
     const main: Point[] = [[x, y]];
@@ -92,7 +101,7 @@ export function cracks(seed: string, count = 1, length = 1, grain = false): stri
       angle += (r() - 0.5) * 70;
       angle = Math.max(fromTop ? 20 : -160, Math.min(fromTop ? 160 : -20, angle));
       const step = 6 + r() * 9;
-      x += Math.cos((angle * Math.PI) / 180) * step * 1.6;
+      x += Math.cos((angle * Math.PI) / 180) * step * stretch;
       y += Math.sin((angle * Math.PI) / 180) * step;
       main.push([x, y]);
     }
@@ -104,7 +113,7 @@ export function cracks(seed: string, count = 1, length = 1, grain = false): stri
       const branch: Point[] = [[bx, by]];
       for (let i = 0; i < 2 + Math.floor(r() * 3); i++) {
         ba += (r() - 0.5) * 60;
-        bx += Math.cos((ba * Math.PI) / 180) * (4 + r() * 6) * 1.6;
+        bx += Math.cos((ba * Math.PI) / 180) * (4 + r() * 6) * stretch;
         by += Math.sin((ba * Math.PI) / 180) * (4 + r() * 6);
         branch.push([bx, by]);
       }

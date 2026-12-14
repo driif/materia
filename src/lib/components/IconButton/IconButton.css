@@ -29,7 +29,8 @@
 .ma-icon-button__sign {
   display: inline-flex;
   /* The carving fills with light from inside the stone. */
-  filter: var(--ma-carve) drop-shadow(0 0 calc(var(--glow) * 5px) var(--ma-energy));
+  filter: var(--ma-carve)
+    drop-shadow(0 0 calc(var(--glow) * 5px) color-mix(in oklch, var(--ma-energy) calc(var(--glow) * 100%), transparent));
 }
 .ma-icon-button__sign svg {
   width: calc(var(--_s) * 0.44);

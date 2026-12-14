@@ -1,0 +1,77 @@
+.ma-kanban {
+  --_tablet-h: 4.4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.6rem 1.4rem;
+}
+
+.ma-kanban__column {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.8rem;
+  min-width: 0;
+}
+.ma-kanban__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0 0.4rem 0 0.6rem;
+}
+.ma-kanban__title {
+  color: var(--ma-ink-strong);
+  font: 700 0.8rem/1.2 var(--ma-serif);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  filter: var(--ma-carve);
+}
+/* The count, cut into a little round hollow. */
+.ma-kanban__count {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding-top: 0.1rem;
+  color: var(--ma-ink-strong);
+  font: 400 1.05rem/1 var(--ma-serif);
+  font-variant-numeric: lining-nums;
+  filter: var(--ma-carve);
+}
+
+/* The long channel cut into the surface; cards lie in it. */
+.ma-kanban__channel {
+  position: relative;
+  isolation: isolate;
+  min-height: 16rem;
+  padding: 0.85rem 0.85rem calc(1.1rem + var(--_room, 0px));
+  transition: padding-bottom 0.3s var(--ma-ease);
+}
+/* The column a card was lifted from stays on top, so the card passes over its neighbours. */
+.ma-kanban__channel[data-origin] {
+  z-index: 2;
+}
+.ma-kanban__cards {
+  display: grid;
+  grid-auto-rows: var(--_tablet-h);
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+}
+.ma-kanban .ma-tablet {
+  padding-right: 1rem;
+}
+.ma-kanban .ma-tablet__grip {
+  width: 2.8rem;
+  margin-right: 0.8rem;
+}
+.ma-kanban .ma-tablet__title {
+  font-size: 1.08rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-kanban__channel {
+    transition: none;
+  }
+}

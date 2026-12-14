@@ -1,0 +1,136 @@
+.ma-stepper {
+  --_stone: 3rem;
+  display: flex;
+  margin: 0;
+  padding: 0 2.4rem 2.6rem;
+  list-style: none;
+}
+.ma-stepper__step {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+.ma-stepper__step:last-child {
+  flex: none;
+}
+
+.ma-stepper__stop {
+  position: relative;
+  z-index: 1;
+}
+.ma-stepper__stone {
+  --glow: 0;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: var(--_stone);
+  height: calc(var(--_stone) * 0.94);
+  color: var(--ma-ink-strong);
+  font: 700 1.15rem/1 var(--ma-serif);
+  font-variant-numeric: lining-nums;
+}
+.ma-stepper__mark {
+  --_beam: color-mix(in srgb, var(--ma-energy) calc(var(--glow) * 100%), transparent);
+  display: inline-flex;
+  translate: 0 0.06em;
+  color: color-mix(in oklch, var(--ma-ink-strong), var(--ma-fire) calc(var(--glow) * 100%));
+  filter: var(--ma-carve) drop-shadow(0 0 calc(var(--glow) * 2px) var(--_beam))
+    drop-shadow(0 0 calc(var(--glow) * 7px) var(--_beam));
+}
+.ma-stepper__mark svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+/* Under the stone, outside the flow, so the path meets the stone itself. */
+.ma-stepper__label {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  left: 50%;
+  width: max-content;
+  max-width: 8rem;
+  translate: -50% 0;
+  color: var(--ma-ink-strong);
+  font: 700 0.78rem/1.3 var(--ma-serif);
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+  filter: var(--ma-carve);
+}
+
+.ma-stepper__step[data-state="done"] .ma-stepper__stone {
+  --glow: 0.7;
+}
+.ma-stepper__step[data-state="current"] .ma-stepper__stone {
+  --glow: 0.8;
+  translate: 0 -2px;
+  animation: ma-stepper-breathe 5.5s ease-in-out infinite;
+}
+.ma-stepper__step[data-state="ahead"] /* Under the stone, outside the flow, so the path meets the stone itself. */
+.ma-stepper__label {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  left: 50%;
+  width: max-content;
+  max-width: 8rem;
+  translate: -50% 0;
+  color: var(--ma-ink);
+}
+
+/* The groove between two stones, running under both. */
+.ma-stepper__path {
+  --glow: 0;
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  height: 0.7rem;
+  margin: calc(var(--_stone) * 0.47 - 0.35rem) -0.5rem 0;
+}
+.ma-stepper__path[data-lit] {
+  --glow: 1;
+}
+.ma-stepper__vein {
+  position: absolute;
+  inset: 22% 0.5rem;
+  width: calc(100% - 1rem);
+  height: 56%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ma-stepper__vein path {
+  vector-effect: non-scaling-stroke;
+}
+.ma-stepper__spill {
+  stroke: var(--ma-energy);
+  stroke-width: 9;
+  opacity: calc(var(--glow) * var(--ma-spill));
+  mix-blend-mode: var(--ma-spill-blend);
+}
+.ma-stepper__light {
+  stroke: var(--ma-energy);
+  stroke-width: 2.6;
+  opacity: var(--glow);
+}
+.ma-stepper__core {
+  stroke: var(--ma-core);
+  stroke-width: 0.9;
+  opacity: var(--glow);
+}
+
+@keyframes ma-stepper-breathe {
+  0%,
+  100% {
+    --glow: 0.45;
+  }
+  50% {
+    --glow: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-stepper__step[data-state="current"] .ma-stepper__stone {
+    animation: none;
+  }
+}

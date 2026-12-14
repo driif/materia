@@ -1,0 +1,68 @@
+.ma-tooltip-anchor {
+  display: inline-flex;
+}
+
+.ma-tooltip {
+  --glow: 0.5;
+  position: fixed;
+  inset: auto;
+  isolation: isolate;
+  max-width: 18rem;
+  margin: 0;
+  padding: 0.6rem 1.1rem 0.62rem 1.9rem;
+  border: 0;
+  background: none;
+  color: var(--ma-ink-strong);
+  font: 400 0.98rem/1.35 var(--ma-serif);
+  overflow: visible;
+  opacity: 0;
+  translate: 0 0.3rem;
+  transition:
+    opacity 0.25s ease,
+    translate 0.35s var(--ma-ease),
+    display 0.25s allow-discrete,
+    overlay 0.25s allow-discrete;
+}
+.ma-tooltip[data-side="bottom"] {
+  translate: 0 -0.3rem;
+}
+.ma-tooltip:popover-open {
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  .ma-tooltip:popover-open {
+    opacity: 0;
+    translate: 0 0.3rem;
+  }
+}
+
+/* The tag is drilled through near its end, as if it hung from a cord. */
+.ma-tooltip__hole {
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ma-split) 85%, transparent);
+  box-shadow: 0 1px 0 var(--_lip);
+}
+.ma-tooltip {
+  --_lip: rgb(255 255 255 / 0.85);
+}
+[data-material="oak"] .ma-tooltip {
+  --_lip: rgb(255 200 150 / 0.16);
+}
+.ma-tooltip__text {
+  display: block;
+  filter: var(--ma-carve);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-tooltip {
+    translate: none;
+    transition: none;
+  }
+}

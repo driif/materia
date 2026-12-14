@@ -1,0 +1,114 @@
+.ma-accordion {
+  --_lip: rgb(255 255 255 / 0.8);
+  display: grid;
+  gap: 0.9rem;
+  interpolate-size: allow-keywords;
+}
+[data-material="oak"] .ma-accordion {
+  --_lip: rgb(255 200 150 / 0.14);
+}
+
+.ma-accordion__lid {
+  --glow: 0;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  min-height: 3.6rem;
+  padding: 0 1.6rem 0 1.8rem;
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: --glow 0.5s var(--ma-ease);
+}
+.ma-accordion__lid > .ma-piece {
+  transform-origin: 50% 0;
+  transition: transform 0.5s var(--ma-ease);
+}
+.ma-accordion__lid::-webkit-details-marker {
+  display: none;
+}
+.ma-accordion__title {
+  color: var(--ma-ink-strong);
+  font: 400 1.2rem/1.2 var(--ma-serif);
+  filter: var(--ma-carve);
+}
+/* The carved line running out from the title to the latch; light from below fills it. */
+.ma-accordion__rule {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(color-mix(in srgb, var(--ma-split) 55%, transparent) 50%, var(--_lip) 50%);
+}
+.ma-accordion__rule::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 50%;
+  background: var(--ma-core);
+  opacity: var(--glow);
+  filter: drop-shadow(0 0 2px var(--ma-energy)) drop-shadow(0 0 5px var(--ma-energy));
+}
+.ma-accordion__sign {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  color: color-mix(in oklch, var(--ma-ink-strong), var(--ma-fire) calc(var(--glow) * 100%));
+  --_beam: color-mix(in srgb, var(--ma-energy) calc(var(--glow) * 100%), transparent);
+  filter: var(--ma-carve) drop-shadow(0 0 calc(var(--glow) * 4px) var(--_beam));
+  transition: rotate 0.5s var(--ma-ease);
+}
+
+@media (hover: hover) {
+  .ma-accordion__lid:hover {
+    --glow: 0.6;
+  }
+}
+.ma-accordion__lid:focus-visible {
+  --glow: 0.6;
+  outline: 1.5px solid var(--ma-focus);
+  outline-offset: 4px;
+}
+/* Lifted: tipped back on its hinge, the light from below catching its crack. */
+.ma-accordion__item[open] > .ma-accordion__lid {
+  --glow: 1;
+}
+.ma-accordion__item[open] > .ma-accordion__lid > .ma-piece {
+  transform: perspective(700px) rotateX(9deg);
+}
+.ma-accordion__item[open] .ma-accordion__sign {
+  rotate: 180deg;
+}
+
+.ma-accordion__item::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.5s var(--ma-ease),
+    content-visibility 0.5s allow-discrete;
+}
+.ma-accordion__item[open]::details-content {
+  block-size: auto;
+}
+
+.ma-accordion__well {
+  --glow: 0.55;
+  position: relative;
+  isolation: isolate;
+  margin: 0.2rem 0.5rem 0.3rem;
+  padding: 1.3rem 1.7rem 1.4rem;
+}
+.ma-accordion__content {
+  color: var(--ma-text);
+  font: 400 1.06rem/1.55 var(--ma-serif);
+  filter: var(--ma-carve);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-accordion__lid,
+  .ma-accordion__lid > .ma-piece,
+  .ma-accordion__sign,
+  .ma-accordion__item::details-content {
+    transition: none;
+  }
+}

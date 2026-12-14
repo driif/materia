@@ -1,0 +1,95 @@
+.ma-medallion {
+  --_s: 3.4rem;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--_s);
+  height: var(--_s);
+  vertical-align: middle;
+}
+.ma-medallion--sm {
+  --_s: 2.3rem;
+}
+.ma-medallion--lg {
+  --_s: 5.4rem;
+}
+
+.ma-medallion__initials {
+  margin-top: 0.08em;
+  color: var(--ma-ink-strong);
+  font: 700 calc(var(--_s) * 0.36) / 1 var(--ma-serif);
+  letter-spacing: 0.06em;
+  filter: var(--ma-carve);
+}
+
+/* A round bed cut into the disc with the portrait laid in it, below the rim. */
+.ma-medallion__portrait {
+  position: absolute;
+  inset: 13%;
+  isolation: isolate;
+}
+.ma-medallion__portrait img {
+  position: absolute;
+  inset: 7%;
+  width: 86%;
+  height: 86%;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+}
+.ma-medallion__portrait::after {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  box-shadow: inset 1px 3px 5px rgb(0 0 0 / 0.5);
+  pointer-events: none;
+}
+
+/* A ring cut a finger's width inside the rim, as on a struck medal. */
+.ma-medallion__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--ma-ink);
+  stroke-width: 1.1;
+  opacity: 0.7;
+  filter: var(--ma-carve);
+}
+
+/* A cabochon set in a bed cut into the rim at the lower right, glowing from its heart. */
+.ma-medallion__setting {
+  --_energy: var(--ma-energy);
+  --_core: var(--ma-core);
+
+  position: absolute;
+  right: 2%;
+  bottom: 4%;
+  isolation: isolate;
+  width: calc(var(--_s) * 0.26);
+  height: calc(var(--_s) * 0.26);
+}
+.ma-medallion__setting--rare {
+  --_energy: var(--ma-rare);
+  --_core: var(--ma-rare-core);
+}
+.ma-medallion__setting--danger {
+  --_energy: var(--ma-danger);
+  --_core: var(--ma-danger-core);
+}
+.ma-medallion__gem {
+  position: absolute;
+  inset: 14%;
+  isolation: isolate;
+  filter: drop-shadow(0 0 2.5px color-mix(in oklch, var(--_energy) 70%, transparent));
+}
+.ma-medallion__gem .ma-piece__face {
+  background:
+    radial-gradient(circle at 34% 30%, rgb(255 255 255 / 0.9) 0 7%, transparent 26%),
+    radial-gradient(circle at 52% 58%, var(--_core), var(--_energy) 42%, color-mix(in oklch, var(--_energy), #000 52%));
+}

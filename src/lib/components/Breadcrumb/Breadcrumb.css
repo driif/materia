@@ -1,0 +1,63 @@
+.ma-breadcrumb {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  max-width: 100%;
+  padding: 0.75rem 1.6rem 0.7rem;
+}
+.ma-breadcrumb__trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ma-breadcrumb__link,
+.ma-breadcrumb__here {
+  --glow: 0;
+  --_beam: color-mix(in srgb, var(--ma-energy) calc(var(--glow) * 100%), transparent);
+  color: color-mix(in oklch, var(--ma-ink), var(--ma-fire) calc(var(--glow) * 80%));
+  font: 700 0.8rem/1.2 var(--ma-serif);
+  letter-spacing: 0.18em;
+  text-decoration: none;
+  text-transform: uppercase;
+  filter: var(--ma-carve) drop-shadow(0 0 calc(var(--glow) * 4px) var(--_beam));
+  transition: --glow 0.4s var(--ma-ease);
+}
+@media (hover: hover) {
+  .ma-breadcrumb__link:hover {
+    --glow: 0.65;
+  }
+}
+.ma-breadcrumb__link:focus-visible {
+  --glow: 0.65;
+  outline: 1.5px solid var(--ma-focus);
+  outline-offset: 4px;
+}
+.ma-breadcrumb__here {
+  --glow: 1;
+}
+
+.ma-breadcrumb__rune {
+  display: flex;
+}
+.ma-breadcrumb__rune svg {
+  width: 0.5rem;
+  height: 0.8rem;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ma-ink-strong);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: var(--ma-carve);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-breadcrumb__link {
+    transition: none;
+  }
+}

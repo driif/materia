@@ -1,0 +1,167 @@
+.ma-slider {
+  --_puck: 2.2rem;
+  --_at: calc(var(--_p) * (100% - var(--_puck)) + var(--_puck) / 2);
+  display: grid;
+  gap: 0.5rem;
+  min-width: 12rem;
+}
+.ma-slider__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0.2rem;
+}
+.ma-slider__value {
+  color: var(--ma-ink-strong);
+  font: 400 1.14rem/1 var(--ma-serif);
+  font-variant-numeric: tabular-nums;
+  filter: var(--ma-carve);
+}
+
+.ma-slider__body {
+  --glow: 1;
+  position: relative;
+  height: var(--_puck);
+}
+.ma-slider__groove {
+  position: absolute;
+  inset: 50% 0 auto;
+  isolation: isolate;
+  height: 0.95rem;
+  translate: 0 -50%;
+}
+/* Light filling the groove up to the puck, brightest where the puck holds it back. */
+.ma-slider__pool {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--_cut);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--ma-energy) 35%, transparent) calc(var(--_at) - 6rem),
+    var(--ma-energy) var(--_at),
+    transparent calc(var(--_at) + 0.6rem)
+  );
+  opacity: calc(var(--glow) * var(--ma-spill) * 0.55);
+  mix-blend-mode: var(--ma-spill-blend);
+}
+.ma-slider__vein {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  clip-path: var(--_cut);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ma-slider__vein path {
+  vector-effect: non-scaling-stroke;
+}
+.ma-slider__vein--lit {
+  mask-image: linear-gradient(90deg, #000 var(--_at), transparent var(--_at));
+}
+.ma-slider__vein-split {
+  stroke: var(--ma-split);
+  stroke-width: 1.2;
+}
+.ma-slider__vein-spill {
+  stroke: var(--ma-energy);
+  stroke-width: 5;
+  opacity: calc(var(--glow) * var(--ma-spill) * 0.8);
+  mix-blend-mode: var(--ma-spill-blend);
+}
+.ma-slider__vein-light {
+  stroke: var(--ma-energy);
+  stroke-width: 2.6;
+  opacity: var(--glow);
+}
+.ma-slider__vein-core {
+  stroke: var(--ma-core);
+  stroke-width: 0.9;
+  opacity: var(--glow);
+}
+
+.ma-slider__puck {
+  --glow: 0.25;
+  position: absolute;
+  top: 0;
+  left: calc(var(--_p) * (100% - var(--_puck)));
+  z-index: 1;
+  isolation: isolate;
+  width: var(--_puck);
+  height: var(--_puck);
+  display: grid;
+  place-items: center;
+  transition: --glow 0.4s var(--ma-ease);
+  pointer-events: none;
+}
+/* A lozenge carved in the puck; it fills with light under the hand. */
+.ma-slider__sign {
+  width: 46%;
+  height: 46%;
+  fill: none;
+  stroke: color-mix(in oklch, var(--ma-ink-strong), var(--ma-fire) calc(var(--glow) * 100%));
+  stroke-width: 1;
+  stroke-linejoin: round;
+  filter: var(--ma-carve) drop-shadow(0 0 calc(var(--glow) * 3px) color-mix(in oklch, var(--ma-energy) calc(var(--glow) * 100%), transparent));
+}
+@media (hover: hover) {
+  .ma-slider__body:hover .ma-slider__puck {
+    --glow: 0.75;
+  }
+}
+.ma-slider__body:has(:focus-visible) .ma-slider__puck {
+  --glow: 0.75;
+  outline: 1.5px solid var(--ma-focus);
+  outline-offset: 4px;
+}
+.ma-slider__body:active .ma-slider__puck {
+  --glow: 1;
+  translate: 0 1px;
+}
+
+/* The real control: invisible, its thumb the size of the puck so values line up. */
+.ma-slider__input {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: grab;
+  appearance: none;
+}
+.ma-slider__input:active {
+  cursor: grabbing;
+}
+.ma-slider__input::-webkit-slider-thumb {
+  width: var(--_puck);
+  height: var(--_puck);
+  appearance: none;
+}
+.ma-slider__input::-moz-range-thumb {
+  width: var(--_puck);
+  height: var(--_puck);
+  border: 0;
+}
+
+.ma-slider:has(:disabled) {
+  opacity: 0.55;
+  filter: saturate(0.3);
+}
+.ma-slider:has(:disabled) .ma-slider__body {
+  --glow: 0.35;
+}
+.ma-slider__input:disabled {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-slider__puck {
+    transition: none;
+  }
+}
