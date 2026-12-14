@@ -75,14 +75,14 @@ export function cracks(
       const fromLeft = r() < 0.5;
       let x = fromLeft ? -2 : 102;
       // Keep clear of the middle band, where the lettering sits.
-      let y = r() < 0.5 ? 10 + r() * 14 : 76 + r() * 14;
+      let y = r() < 0.5 ? 8 + r() * 10 : 82 + r() * 10;
       const lane = y;
       const pts: Point[] = [[x, y]];
       const steps = Math.round((5 + r() * 4) * length);
       for (let i = 0; i < steps; i++) {
         x += (fromLeft ? 1 : -1) * (4 + r() * 6);
         y += (r() - 0.5) * 7;
-        y = Math.max(lane - 9, Math.min(lane + 9, y));
+        y = Math.max(lane - 6, Math.min(lane + 6, y));
         pts.push([x, Math.max(5, Math.min(95, y))]);
       }
       paths.push(`M${pts.map(([px, py]) => `${px.toFixed(1)} ${py.toFixed(1)}`).join(' L')}`);
@@ -103,6 +103,8 @@ export function cracks(
       const step = 6 + r() * 9;
       x += Math.cos((angle * Math.PI) / 180) * step * stretch;
       y += Math.sin((angle * Math.PI) / 180) * step;
+      // On a wide piece the lettering fills the middle band: keep to the rim it entered from.
+      if (stretch >= 1) y = fromTop ? Math.min(y, 24) : Math.max(y, 76);
       main.push([x, y]);
     }
     paths.push(`M${main.map(([px, py]) => `${px.toFixed(1)} ${py.toFixed(1)}`).join(' L')}`);
@@ -115,6 +117,7 @@ export function cracks(
         ba += (r() - 0.5) * 60;
         bx += Math.cos((ba * Math.PI) / 180) * (4 + r() * 6) * stretch;
         by += Math.sin((ba * Math.PI) / 180) * (4 + r() * 6);
+        if (stretch >= 1) by = fromTop ? Math.min(by, 24) : Math.max(by, 76);
         branch.push([bx, by]);
       }
       paths.push(`M${branch.map(([px, py]) => `${px.toFixed(1)} ${py.toFixed(1)}`).join(' L')}`);

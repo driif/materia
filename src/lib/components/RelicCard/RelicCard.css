@@ -85,8 +85,9 @@
   font: 400 2rem/1.1 var(--ma-serif);
   filter: var(--ma-title);
 }
+/* Too small to burn legibly: cut into the pale wood like other text. */
 [data-material="oak"] .ma-relic__title {
-  color: #2a1206;
+  filter: var(--ma-carve);
 }
 
 .ma-relic__back-title {

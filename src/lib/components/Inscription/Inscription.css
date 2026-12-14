@@ -11,7 +11,10 @@
   line-height: 1.2;
   letter-spacing: 0.02em;
 }
-/* Burning blurs small letters; at this size oak takes a clean cut into its pale wood instead. */
+/* Char and its scorch halo close up letters below display size; there oak takes a clean cut into
+   its pale wood instead, and only the largest headings are burned. */
+[data-material="oak"] .ma-inscription.ma-inscription--lg,
+[data-material="oak"] .ma-inscription.ma-inscription--md,
 [data-material="oak"] .ma-inscription.ma-inscription--sm {
   color: var(--ma-ink-strong);
   filter: var(--ma-carve);

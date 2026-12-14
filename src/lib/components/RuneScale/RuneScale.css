@@ -17,7 +17,9 @@
   --glow: 0;
   position: relative;
   isolation: isolate;
-  flex: 0 1 2.3rem;
+  /* A width, not a flex basis: the row sizes to max-content, which ignores bases of empty items. */
+  width: 2.3rem;
+  flex: 0 1 auto;
   min-width: 1.2rem;
   height: calc(3.7rem * var(--_rise));
   transition: --glow 0.4s var(--ma-ease);
